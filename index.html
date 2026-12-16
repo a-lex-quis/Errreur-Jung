@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZONE INTERDITE /aux Jean Phi </title>
+
+<style>
+:root {
+  --green: #8cff00;
+  --toxic: #c6ff00;
+  --red: #ff2020;
+  --black: #050605;
+  --panel: rgba(8,15,8,.92);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #030503;
+  color: var(--green);
+  font-family: "Courier New", monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 15px;
+}
+
+/* ARRIÈRE-PLAN */
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -5;
+  background:
+    radial-gradient(circle at 50% 50%, #16300b 0%, transparent 50%),
+    radial-gradient(circle at 10% 90%, #350500 0%, transparent 35%),
+    #020402;
+}
+
+.grid {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background-image:
+    linear-gradient(#80ff0010 1px, transparent 1px),
+    linear-gradient(90deg, #80ff0010 1px, transparent 1px);
+  background-size: 45px 45px;
+  mask-image: linear-gradient(transparent, black, transparent);
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  background: repeating-linear-gradient(
+    transparent 0px,
+    rgba(0,0,0,.25) 2px,
+    transparent 4px
+  );
+}
+
+/* LUMIÈRES D'ALARME */
+
+.alarm {
+  position: fixed;
+  top: 0;
+  width: 13px;
+  height: 100vh;
+  background: var(--red);
+  opacity: .15;
+  box-shadow: 0 0 35px 12px var(--red);
+  animation: alarm 1s infinite alternate;
+  z-index: -1;
+}
+
+.alarm.left { left: 0; }
+.alarm.right { right: 0; animation-delay: .5s; }
+
+@keyframes alarm {
+  from { opacity: .04; }
+  to { opacity: .8; }
+}
+
+/* DÉCOR */
+
+.decor {
+  position: fixed;
+  z-index: -2;
+  font-size: clamp(45px, 8vw, 100px);
+  opacity: .16;
+  filter: drop-shadow(0 0 20px #9cff00);
+  animation: float 5s ease-in-out infinite;
+  user-select: none;
+}
+
+.barrel1 { left: 5%; bottom: 8%; }
+.barrel2 { right: 6%; bottom: 12%; animation-delay: 1s; }
+.bomb1 { right: 7%; top: 10%; animation-delay: 2s; }
+.warning1 { left: 7%; top: 12%; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-15px) rotate(4deg); }
+}
+
+/* CONTENEUR */
+
+.container {
+  width: 100%;
+  max-width: 760px;
+  text-align: center;
+  border: 1px solid #8cff0050;
+  background: var(--panel);
+  padding: clamp(25px, 6vw, 65px) 20px;
+  position: relative;
+  box-shadow:
+    0 0 30px #8cff0015,
+    inset 0 0 45px #8cff0008;
+}
+
+.container::before,
+.container::after {
+  content: "";
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  border-color: var(--red);
+  border-style: solid;
+}
+
+.container::before {
+  top: -2px;
+  left: -2px;
+  border-width: 2px 0 0 2px;
+}
+
+.container::after {
+  bottom: -2px;
+  right: -2px;
+  border-width: 0 2px 2px 0;
+}
+
+/* BANDEAU */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+  color: #7d9d65;
+  letter-spacing: 2px;
+  margin-bottom: 35px;
+}
+
+.live {
+  color: var(--red);
+  animation: blink .7s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: .15; }
+}
+
+/* SYMBOLE RADIOACTIF */
+
+.symbol {
+  font-size: 85px;
+  display: inline-block;
+  color: var(--toxic);
+  filter: drop-shadow(0 0 12px #aaff00);
+  animation: rotate 15s linear infinite, glow 2s infinite alternate;
+  margin-bottom: 20px;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes glow {
+  to { filter: drop-shadow(0 0 35px #baff00); }
+}
+
+/* TITRE */
+
+h1 {
+  font-size: clamp(35px, 8vw, 68px);
+  font-weight: 900;
+  letter-spacing: 5px;
+  color: var(--green);
+  text-shadow: 0 0 15px #8cff00, 3px 2px #ff2020;
+  animation: glitch 4s infinite;
+}
+
+@keyframes glitch {
+  0%, 90%, 100% { transform: translate(0); }
+  92% { transform: translate(-3px, 2px); }
+  94% { transform: translate(3px, -2px); }
+}
+
+.subtitle {
+  margin-top: 15px;
+  color: var(--red);
+  font-size: 13px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+/* ALERTES */
+
+.alert {
+  margin: 35px auto;
+  padding: 13px;
+  max-width: 500px;
+  border: 1px solid var(--red);
+  background: #ff000010;
+  color: #ff4444;
+  font-size: 12px;
+  letter-spacing: 2px;
+  animation: alertflash 1.5s infinite;
+}
+
+@keyframes alertflash {
+  50% {
+    background: #ff000035;
+    box-shadow: 0 0 20px #ff000050;
+  }
+}
+
+/* BARRE DE RADIATION */
+
+.radiation {
+  max-width: 430px;
+  margin: 25px auto;
+  text-align: left;
+}
+
+.radiation-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-bottom: 8px;
+  color: #a4c783;
+}
+
+.bar {
+  height: 9px;
+  background: #182014;
+  border: 1px solid #557b2b;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 94%;
+  background: linear-gradient(90deg, #8cff00, #ffae00, red);
+  box-shadow: 0 0 15px red;
+  animation: danger 2s infinite alternate;
+}
+
+@keyframes danger {
+  to { width: 100%; }
+}
+
+/* BOUTON */
+
+.btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 18px 35px;
+  color: #080c03;
+  background: var(--green);
+  border: none;
+  text-decoration: none;
+  font-weight: bold;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #8cff0060;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: white;
+  box-shadow: 0 0 40px var(--green);
+  transform: scale(1.05);
+}
+
+/* INFORMATIONS BASSES */
+
+.footer {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #8cff0030;
+  font-size: 10px;
+  color: #557044;
+  line-height: 2;
+  letter-spacing: 2px;
+}
+
+.coordinates {
+  color: #9aff48;
+}
+
+/* PETIT ÉCRAN */
+
+@media(max-width: 500px) {
+  .decor { opacity: .09; }
+  .topbar { font-size: 9px; }
+  h1 { letter-spacing: 2px; }
+  .symbol { font-size: 65px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="grid"></div>
+<div class="scanlines"></div>
+
+<div class="alarm left"></div>
+<div class="alarm right"></div>
+
+<!-- DÉCOR RADIOACTIF -->
+<div class="decor barrel1">☢️ 🛢️</div>
+<div class="decor barrel2">🛢️ ☢️</div>
+<div class="decor bomb1">💣</div>
+<div class="decor warning1">⚠️</div>
+
+<main class="container">
+
+  <div class="topbar">
+    <span>FACILITY // SECTOR 09</span>
+    <span class="live">● ALARM ACTIVE</span>
+    <span>CLASSIFIED</span>
+  </div>
+
+  <div class="symbol">☢</div>
+
+  <h1>ZONE INTERDITE</h1>
+
+  <p class="subtitle">
+    Installation nucléaire expérimentale
+  </p>
+
+  <div class="alert">
+    ⚠ ALERTE MAXIMALE — CONTAMINATION DÉTECTÉE ⚠
+  </div>
+
+  <div class="radiation">
+    <div class="radiation-label">
+      <span>NIVEAU DE RADIATION</span>
+      <span>CRITIQUE</span>
+    </div>
+
+    <div class="bar">
+      <div class="bar-fill"></div>
+    </div>
+  </div>
+
+  <a href="exp.html" class="btn">
+    ▶ LANCER L'EXPÉRIENCE
+  </a>
+
+  <div class="footer">
+    <div class="coordinates">
+      COORDONNÉES : 51°09' N // 04°24' E
+    </div>
+   Fais maison avec amour
+    
+  </div>
+
+</main>
+
+</body>
+</html>
